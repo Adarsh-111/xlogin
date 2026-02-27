@@ -1,25 +1,54 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+function XLogin() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (username === "user" && password === "password") {
+      setMessage("Welcome, user!");
+    } else {
+      setMessage("Invalid username or password");
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Login Page</h1>
+
+      <form onSubmit={handleSubmit}>
+        {/* Username */}
+        <label>Username</label>
+        <input
+          type="text"
+          value={username}
+          required
+          onChange={(e) => setUsername(e.target.value)}
+        />
+
+        <br /><br />
+
+        {/* Password */}
+        <label>Password</label>
+        <input
+          type="password"
+          value={password}
+          required
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <br /><br />
+
+        <button type="submit">Submit</button>
+      </form>
+
+      {/* Message */}
+      {message && <p>{message}</p>}
     </div>
   );
 }
 
-export default App;
+export default XLogin;
